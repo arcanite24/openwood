@@ -66,7 +66,13 @@ cd openwood
 dotnet build src/OpenWood.Core/OpenWood.Core.csproj -c Release
 ```
 
-The DLL is copied to `Littlewood/BepInEx/plugins/` automatically.
+You will need to create a copy of the game folder called `Littlewood` inside the repository root before buildung.
+
+The BepInEx setup script under /tools can be used to inject the mod loader into this copy of the game, in case you have not used Openwood before. 
+The DLLs are copied to `Littlewood/BepInEx/plugins/` automatically during build.
+
+Should your game be installed from the Steam Store then you may need to also copy `winhttp.dll` (part of BepInEx) into your main Steam folder (where your Steam.exe lives).
+You will not be able to boot the copy of the game in the cloned openwood repository. You will need to copy the modloader including built plugin dlls into your game's steam install folder. 
 
 ---
 
